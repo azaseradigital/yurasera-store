@@ -53,10 +53,9 @@ describe("Yura Sera - Cloudflare Pages (OpenNext) Configuration Invariants", () 
     assert.ok(rootWrangler.compatibility_flags.includes("nodejs_compat"))
   })
 
-  it("memastikan root package.json memasang workspace apps dan script build:cf", () => {
+  it("memastikan root package.json menyediakan script build:cf untuk deploy dari root", () => {
     const pkg = JSON.parse(fs.readFileSync(path.join(rootDir, "package.json"), "utf-8"))
 
-    assert.deepEqual(pkg.workspaces, ["apps"], "Root package.json harus mendeklarasikan workspace apps")
     assert.equal(pkg.scripts["build:cf"], "npm --prefix apps run build:cf")
   })
 

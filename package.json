@@ -2,9 +2,6 @@
   "name": "next-convex-agent-starter",
   "version": "0.1.0",
   "private": true,
-  "workspaces": [
-    "apps"
-  ],
   "scripts": {
     "setup": "node scripts/setup.mjs",
     "setup:check": "node scripts/setup.mjs --check",

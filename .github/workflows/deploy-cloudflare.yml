@@ -1,0 +1,46 @@
+name: Deploy Cloudflare
+
+# Deploy otomatis setiap push ke main (atau manual dari tab Actions).
+# Butuh dua repository secret di Settings -> Secrets and variables -> Actions:
+#   CLOUDFLARE_API_TOKEN  - token dengan izin Workers Scripts: Edit
+#   CLOUDFLARE_ACCOUNT_ID - fb14e93dd39ba35fe345987b0e03cc38 (akun Azasera)
+# Nilai NEXT_PUBLIC_* untuk build produksi sudah ada di apps/.env.production.
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-cloudflare
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Build OpenNext bundle
+        run: npm run build:cf
+
+      - name: Deploy Worker
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
