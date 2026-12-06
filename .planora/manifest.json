@@ -1,0 +1,236 @@
+{
+  "formatVersion": "1.0",
+  "packageDirectory": ".planora",
+  "project": {
+    "id": "yura-sera",
+    "name": "Yura Sera",
+    "locale": "id-ID"
+  },
+  "generatedDate": "2026-10-25",
+  "guideType": "ui",
+  "status": "ready",
+  "sourceVersions": {
+    "prd": "0.8",
+    "uiGuide": "0.8",
+    "executionPlan": "0.8"
+  },
+  "artifacts": {
+    "prd": {
+      "directory": "PRD",
+      "entry": "PRD/PRD.md",
+      "sourceVersion": "0.8",
+      "status": "ready"
+    },
+    "uiGuide": {
+      "directory": "UI",
+      "entry": "UI/README.md",
+      "sourceVersion": "0.8",
+      "status": "ready"
+    },
+    "executionPlan": {
+      "directory": "EXECUTION",
+      "entry": "EXECUTION/TODO.md",
+      "sourceVersion": "0.8",
+      "status": "ready"
+    }
+  },
+  "files": [
+    "EXECUTION/README.md",
+    "EXECUTION/TODO.md",
+    "EXECUTION/feature-order.md",
+    "EXECUTION/phases/phase-00-decisions.md",
+    "EXECUTION/phases/phase-01-fondasi-dan-katalog.md",
+    "EXECUTION/phases/phase-02-keranjang-dan-checkout.md",
+    "EXECUTION/phases/phase-03-admin-dan-pesanan.md",
+    "EXECUTION/release-readiness.md",
+    "PRD/PRD.md",
+    "PRD/README.md",
+    "PRD/asumsi-dan-pertanyaan.md",
+    "PRD/fitur/autentikasi-dan-masuk.md",
+    "PRD/fitur/katalog-dan-pencarian-produk.md",
+    "PRD/fitur/keranjang-dan-checkout.md",
+    "PRD/fitur/manajemen-banner-beranda.md",
+    "PRD/fitur/manajemen-pesanan-admin.md",
+    "PRD/fitur/manajemen-produk-admin.md",
+    "PRD/fitur/pelacakan-pesanan-dan-whatsapp.md",
+    "PRD/fitur/profil-pengguna.md",
+    "PRD/metrik-keberhasilan.md",
+    "PRD/model-data.md",
+    "PRD/non-functional-requirements.md",
+    "PRD/roadmap.md",
+    "README.md",
+    "UI/README.md",
+    "UI/accessibility.md",
+    "UI/components/README.md",
+    "UI/components/kartu-produk.md",
+    "UI/components/keranjang-sheet.md",
+    "UI/components/tabel-pesanan.md",
+    "UI/content-guidelines.md",
+    "UI/design-direction.md",
+    "UI/foundations/README.md",
+    "UI/foundations/layout-dan-elevasi.md",
+    "UI/foundations/warna-dan-tipografi.md",
+    "UI/patterns/README.md",
+    "UI/patterns/alur-checkout-guest.md",
+    "UI/patterns/konfirmasi-whatsapp.md",
+    "UI/screens/beranda-dan-katalog.md",
+    "UI/screens/dashboard-admin.md",
+    "UI/screens/detail-produk.md",
+    "UI/screens/halaman-login.md",
+    "UI/screens/keranjang-dan-checkout.md",
+    "UI/screens/pelacakan-pesanan.md",
+    "UI/screens/profil-pengguna.md",
+    "UI/screens/screen-inventory.md",
+    "manifest.json"
+  ],
+  "openBlockers": [],
+  "revisionHistory": [
+    {
+      "date": "2026-10-25",
+      "changed": "prd",
+      "fromVersion": "0.1",
+      "toVersion": "0.2",
+      "reason": "Penambahan kolom nomor WhatsApp pada profil pengguna untuk kelengkapan data admin dan user"
+    },
+    {
+      "date": "2026-10-25",
+      "changed": "ui",
+      "fromVersion": "0.1",
+      "toVersion": "0.2",
+      "reason": "Pembaruan panduan UI dan penambahan spesifikasi layar profil pengguna untuk nomor WhatsApp"
+    },
+    {
+      "date": "2026-10-25",
+      "changed": "execution",
+      "fromVersion": "0.1",
+      "toVersion": "0.2",
+      "reason": "Penambahan CHG-001 pada TODO dan pembaruan phase-03 serta urutan fitur"
+    },
+    {
+      "date": "2026-10-25",
+      "changed": "prd",
+      "fromVersion": "0.2",
+      "toVersion": "0.3",
+      "reason": "Penambahan spesifikasi kebutuhan autentikasi dan redesain halaman login Yura Sera"
+    },
+    {
+      "date": "2026-10-25",
+      "changed": "ui",
+      "fromVersion": "0.2",
+      "toVersion": "0.3",
+      "reason": "Pembaruan panduan UI dan spesifikasi layar masuk dan pendaftaran SCR-AUTH-01"
+    },
+    {
+      "date": "2026-10-25",
+      "changed": "execution",
+      "fromVersion": "0.2",
+      "toVersion": "0.3",
+      "reason": "Penambahan item CHG-002 pada TODO dan pembaruan phase-03 serta urutan fitur"
+    },
+    {
+      "date": "2026-10-25",
+      "changed": "prd",
+      "fromVersion": "0.3",
+      "toVersion": "0.4",
+      "reason": "Penyelarasan alur redirect pasca-logout langsung ke beranda toko (/) dalam kondisi tamu"
+    },
+    {
+      "date": "2026-10-25",
+      "changed": "ui",
+      "fromVersion": "0.3",
+      "toVersion": "0.4",
+      "reason": "Pembaruan spesifikasi layar profil pengguna dan login untuk alur logout ke beranda"
+    },
+    {
+      "date": "2026-10-25",
+      "changed": "execution",
+      "fromVersion": "0.3",
+      "toVersion": "0.4",
+      "reason": "Penambahan item CHG-003 pada TODO dan pembaruan phase-03 serta urutan fitur"
+    },
+    {
+      "date": "2026-10-25",
+      "changed": "prd",
+      "fromVersion": "0.4",
+      "toVersion": "0.5",
+      "reason": "Penyelarasan antarmuka halaman login dengan visual mockup split-tone hero banner dan card sheet"
+    },
+    {
+      "date": "2026-10-25",
+      "changed": "ui",
+      "fromVersion": "0.4",
+      "toVersion": "0.5",
+      "reason": "Pembaruan spesifikasi SCR-AUTH-01 sesuai visual mockup Redesain Login Yura Sera"
+    },
+    {
+      "date": "2026-10-25",
+      "changed": "execution",
+      "fromVersion": "0.4",
+      "toVersion": "0.5",
+      "reason": "Penambahan item CHG-004 pada TODO untuk redesain UI halaman login berbasis mockup"
+    },
+    {
+      "date": "2026-10-25",
+      "changed": "prd",
+      "fromVersion": "0.5",
+      "toVersion": "0.6",
+      "reason": "Penyelarasan kebutuhan halaman beranda dan katalog dengan visual mockup yura-sera-homepage.html dan logo resmi logo_yurabuah.png"
+    },
+    {
+      "date": "2026-10-25",
+      "changed": "ui",
+      "fromVersion": "0.5",
+      "toVersion": "0.6",
+      "reason": "Pembaruan spesifikasi antarmuka SCR-KAT-01 dan kartu produk sesuai visual mockup yura-sera-homepage.html dan logo resmi"
+    },
+    {
+      "date": "2026-10-25",
+      "changed": "execution",
+      "fromVersion": "0.5",
+      "toVersion": "0.6",
+      "reason": "Penambahan item CHG-005 pada TODO untuk redesain beranda toko berbasis visual mockup yura-sera-homepage.html"
+    },
+    {
+      "date": "2026-10-25",
+      "changed": "prd",
+      "fromVersion": "0.6",
+      "toVersion": "0.7",
+      "reason": "Pembaruan nomor kontak WhatsApp resmi toko Yura Sera menjadi 0813-7347-2368"
+    },
+    {
+      "date": "2026-10-25",
+      "changed": "ui",
+      "fromVersion": "0.6",
+      "toVersion": "0.7",
+      "reason": "Penyelarasan nomor WhatsApp toko pada antarmuka header, promo, floating button, dan footer"
+    },
+    {
+      "date": "2026-10-25",
+      "changed": "execution",
+      "fromVersion": "0.6",
+      "toVersion": "0.7",
+      "reason": "Penambahan item CHG-006 pada TODO dan penyelarasan urutan fitur serta fase 02"
+    },
+    {
+      "date": "2026-10-25",
+      "changed": "prd",
+      "fromVersion": "0.7",
+      "toVersion": "0.8",
+      "reason": "Penambahan spesifikasi fitur manajemen banner hero beranda mandiri di admin"
+    },
+    {
+      "date": "2026-10-25",
+      "changed": "ui",
+      "fromVersion": "0.7",
+      "toVersion": "0.8",
+      "reason": "Penambahan inventaris layar dan panduan UI antarmuka kelola banner beranda SCR-ADM-02"
+    },
+    {
+      "date": "2026-10-25",
+      "changed": "execution",
+      "fromVersion": "0.7",
+      "toVersion": "0.8",
+      "reason": "Penambahan item CHG-007 pada TODO dan pembaruan phase-03"
+    }
+  ]
+}

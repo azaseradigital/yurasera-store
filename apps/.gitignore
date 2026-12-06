@@ -1,0 +1,11 @@
+
+.env.local
+.open-next/
+.wrangler/
+
+# Convex snapshot backups & database exports
+*.zip
+backup-*
+*.backup
+export-*
+
