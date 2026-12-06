@@ -39,6 +39,27 @@ describe("Yura Sera - Cloudflare Pages (OpenNext) Configuration Invariants", () 
     assert.equal(pkg.scripts["build:cf"], "opennextjs-cloudflare build")
   })
 
+  it("memastikan wrangler.jsonc di root repo menunjuk artefak apps/.open-next agar build Cloudflare memakai root default", () => {
+    const rootWranglerPath = path.join(rootDir, "wrangler.jsonc")
+    assert.ok(fs.existsSync(rootWranglerPath), "wrangler.jsonc di root repo harus ada")
+
+    const rootWrangler = JSON.parse(fs.readFileSync(rootWranglerPath, "utf-8"))
+    const appWrangler = JSON.parse(fs.readFileSync(path.join(appsDir, "wrangler.jsonc"), "utf-8"))
+
+    assert.equal(rootWrangler.name, appWrangler.name, "Nama Worker root harus sama dengan apps/wrangler.jsonc")
+    assert.equal(rootWrangler.main, "apps/.open-next/worker.js")
+    assert.deepEqual(rootWrangler.assets, { directory: "apps/.open-next/assets", binding: "ASSETS" })
+    assert.equal(rootWrangler.build.command, "npm run build:cf")
+    assert.ok(rootWrangler.compatibility_flags.includes("nodejs_compat"))
+  })
+
+  it("memastikan root package.json memasang workspace apps dan script build:cf", () => {
+    const pkg = JSON.parse(fs.readFileSync(path.join(rootDir, "package.json"), "utf-8"))
+
+    assert.deepEqual(pkg.workspaces, ["apps"], "Root package.json harus mendeklarasikan workspace apps")
+    assert.equal(pkg.scripts["build:cf"], "npm --prefix apps run build:cf")
+  })
+
   it("memastikan berkas .gitignore dan apps/eslint.config.mjs mengabaikan folder build .open-next dan .wrangler", () => {
     const rootGitignore = fs.readFileSync(path.join(rootDir, ".gitignore"), "utf-8")
     assert.ok(rootGitignore.includes(".open-next/"), "Root .gitignore harus mengabaikan .open-next/")

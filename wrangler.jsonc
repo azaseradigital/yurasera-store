@@ -1,0 +1,16 @@
+{
+  "$schema": "./apps/node_modules/wrangler/config-schema.json",
+  "name": "yurasera-store",
+  "main": "apps/.open-next/worker.js",
+  "compatibility_date": "2024-12-30",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "assets": {
+    "directory": "apps/.open-next/assets",
+    "binding": "ASSETS"
+  },
+  "build": {
+    "command": "npm run build:cf"
+  }
+}
