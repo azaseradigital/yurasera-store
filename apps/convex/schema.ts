@@ -113,6 +113,17 @@ export default defineSchema({
     .index("by_email", ["email"]),
 
   /**
+   * Tabel admin tambahan yang diangkat dari panel pengelola.
+   * Email pemilik toko dari ADMIN_EMAILS tetap menjadi admin permanen
+   * dan tidak disimpan di tabel ini.
+   */
+  admins: defineTable({
+    email: v.string(), // email akun Google, huruf kecil
+    addedBy: v.string(), // email admin yang mengangkat
+    addedAt: v.number(), // Unix timestamp ms
+  }).index("by_email", ["email"]),
+
+  /**
    * Tabel pengaturan dan konfigurasi toko Yura Sera.
    * Menyimpan konfigurasi dinamis seperti foto hero banner beranda.
    */

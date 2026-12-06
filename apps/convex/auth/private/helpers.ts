@@ -1,6 +1,7 @@
 import { env } from "../../_generated/server"
 import { authComponent } from "../../auth"
 import type { QueryCtx, MutationCtx } from "../../_generated/server"
+import { normalizeEmail, parseAdminEmails, type AdminRole } from "./admin_roles"
 
 // Field ADMIN_EMAILS dideklarasikan di convex.config.ts
 const authEnv = env as typeof env & {
@@ -8,29 +9,63 @@ const authEnv = env as typeof env & {
 }
 
 /**
- * Memeriksa apakah email pengguna termasuk dalam daftar admin yang diizinkan.
- * Menggunakan pencocokan case-insensitive.
+ * Daftar email pemilik toko dari env ADMIN_EMAILS (fallback bawaan).
  */
-export function isAuthorizedAdminEmail(email: string | null | undefined): boolean {
-  if (!email) return false
-
-  const normalizedEmail = email.trim().toLowerCase()
-  const rawAdminEmails =
-    authEnv.ADMIN_EMAILS ||
-    process.env.ADMIN_EMAILS ||
-    "azalitrusa@gmail.com,admin@yurasera.id"
-
-  const adminEmails = rawAdminEmails
-    .split(",")
-    .map((e) => e.trim().toLowerCase())
-    .filter(Boolean)
-
-  return adminEmails.includes(normalizedEmail)
+export function getOwnerEmails(): string[] {
+  return parseAdminEmails(authEnv.ADMIN_EMAILS || process.env.ADMIN_EMAILS)
 }
 
 /**
- * Memastikan pemanggil memiliki sesi autentikasi admin yang valid dan email terdaftar sebagai admin.
- * Melempar Error jika tidak terautentikasi atau bukan admin yang ditunjuk.
+ * Memeriksa apakah email pengguna adalah pemilik toko (ADMIN_EMAILS).
+ * Pemilik selalu admin dan tidak dapat dicabut dari panel.
+ */
+export function isAuthorizedAdminEmail(email: string | null | undefined): boolean {
+  const normalizedEmail = normalizeEmail(email)
+  if (!normalizedEmail) return false
+  return getOwnerEmails().includes(normalizedEmail)
+}
+
+/**
+ * Memeriksa apakah email terdaftar sebagai admin tambahan di tabel admins.
+ */
+export async function isDatabaseAdminEmail(
+  ctx: QueryCtx | MutationCtx,
+  email: string | null | undefined,
+): Promise<boolean> {
+  const normalizedEmail = normalizeEmail(email)
+  if (!normalizedEmail) return false
+
+  const entry = await ctx.db
+    .query("admins")
+    .withIndex("by_email", (q) => q.eq("email", normalizedEmail))
+    .first()
+
+  return entry !== null
+}
+
+/**
+ * Menentukan peran pengguna dari sesi saat ini, menggabungkan
+ * pemilik dari env dengan admin tambahan di database.
+ */
+export async function resolveAdminAccess(
+  ctx: QueryCtx | MutationCtx,
+  email: string | null | undefined,
+): Promise<{ role: AdminRole; isAdmin: boolean; isOwner: boolean }> {
+  const normalizedEmail = normalizeEmail(email)
+  if (!normalizedEmail) {
+    return { role: "customer", isAdmin: false, isOwner: false }
+  }
+
+  const isOwner = getOwnerEmails().includes(normalizedEmail)
+  const isDatabaseAdmin = !isOwner && (await isDatabaseAdminEmail(ctx, normalizedEmail))
+  const role: AdminRole = isOwner ? "owner" : isDatabaseAdmin ? "admin" : "customer"
+
+  return { role, isAdmin: role !== "customer", isOwner }
+}
+
+/**
+ * Memastikan pemanggil memiliki sesi autentikasi admin yang valid dan
+ * berhak sebagai admin (pemilik toko atau admin tambahan).
  */
 export async function requireAdmin(ctx: QueryCtx | MutationCtx) {
   const user = await authComponent.safeGetAuthUser(ctx)
@@ -38,7 +73,8 @@ export async function requireAdmin(ctx: QueryCtx | MutationCtx) {
     throw new Error("Akses ditolak: Diperlukan sesi autentikasi admin")
   }
 
-  if (!isAuthorizedAdminEmail(user.email)) {
+  const access = await resolveAdminAccess(ctx, user.email)
+  if (!access.isAdmin) {
     throw new Error("Akses ditolak: Akun Anda tidak memiliki hak akses admin")
   }
 

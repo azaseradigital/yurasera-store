@@ -45,7 +45,7 @@ Buka **Convex Dashboard > Settings > Environment Variables**, pastikan variabel 
 
 | Nama Variabel | Nilai Rekomendasi | Keterangan |
 | :--- | :--- | :--- |
-| `ADMIN_EMAILS` | `azalitrusa@gmail.com,admin@yurasera.id` | Daftar email resmi pemilik/staf toko yang memiliki hak akses halaman admin & mutasi backend. |
+| `ADMIN_EMAILS` | `azalitrusa@gmail.com,admin@yurasera.id` | Daftar email pemilik toko yang selalu memiliki akses admin dan tidak dapat dicabut. Admin tambahan dapat diangkat/dicabut oleh admin lewat halaman **Kelola Admin** (`/admin/pengguna`). |
 | `SITE_URL` | `https://yurasera.id` | Domain frontend yang diizinkan untuk verifikasi otentikasi. |
 
 ---

@@ -9,6 +9,7 @@
  */
 
 import type * as auth from "../auth.js";
+import type * as auth_private_admin_roles from "../auth/private/admin_roles.js";
 import type * as auth_private_helpers from "../auth/private/helpers.js";
 import type * as auth_public_mutations from "../auth/public/mutations.js";
 import type * as auth_public_queries from "../auth/public/queries.js";
@@ -30,6 +31,7 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   auth: typeof auth;
+  "auth/private/admin_roles": typeof auth_private_admin_roles;
   "auth/private/helpers": typeof auth_private_helpers;
   "auth/public/mutations": typeof auth_public_mutations;
   "auth/public/queries": typeof auth_public_queries;

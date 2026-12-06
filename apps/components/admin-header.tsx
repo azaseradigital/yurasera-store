@@ -12,6 +12,7 @@ import {
   LogOutIcon,
   StoreIcon,
   ShieldCheckIcon,
+  UsersIcon,
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -45,6 +46,11 @@ const NAV_ITEMS = [
     label: "Banner Beranda",
     href: "/admin/banner",
     icon: ImageIcon,
+  },
+  {
+    label: "Kelola Admin",
+    href: "/admin/pengguna",
+    icon: UsersIcon,
   },
 ]
 
@@ -88,7 +94,7 @@ export function AdminHeader() {
         </div>
 
         {/* Navigasi Tab Admin */}
-        <nav className="hidden md:flex items-center gap-1">
+        <nav className="hidden md:flex items-center gap-1 overflow-x-auto scrollbar-none">
           {NAV_ITEMS.map((item) => {
             const isActive =
               item.href === "/admin"
